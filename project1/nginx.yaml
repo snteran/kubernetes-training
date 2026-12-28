@@ -7,5 +7,7 @@ metadata:
   name: nginx-yaml
 spec:
   containers:
-  - image: nginx
-    name: nginx-yaml    
+  - image: nginx:1.30.9
+    name: nginx-yaml
+    ports:
+    - containerPort: 80
