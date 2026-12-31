@@ -11,3 +11,4 @@ spec:
     name: nginx-yaml
     ports:
     - containerPort: 80
+

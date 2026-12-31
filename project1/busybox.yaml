@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: k8-test
+  name: k8-test
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: k8-test
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: k8-test
+    spec:
+      containers:
+      - image: busybox:1.38.0
+        name: busybox
+        command: ["sh", "-c", "sleep 1h"]
