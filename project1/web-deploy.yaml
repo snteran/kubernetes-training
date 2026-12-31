@@ -5,17 +5,22 @@ metadata:
     app: web-deploy
   name: web-deploy
 spec:
-  replicas: 2
+  replicas: 4
   selector:
     matchLabels:
       app: web-deploy
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 1
   template:
     metadata:
       labels:
         app: web-deploy
     spec:
       containers:
-      - image: nginx:1.30.9
+      - image: nginx:1.31.11
         name: nginx
         ports:
         - containerPort: 80
