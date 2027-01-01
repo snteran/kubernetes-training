@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: k8teran-nginx
+  name: k8teran-nginx
+  namespace: k8teran
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: k8teran-nginx
+  template:
+    metadata:
+      labels:
+        app: k8teran-nginx
+    spec:
+      containers:
+      - image: ghcr.io/mealie-recipes/mealie:v3.33.0
+        name: k8teran
+        ports:
+          - containerPort: 9000
